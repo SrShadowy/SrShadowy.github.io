@@ -501,6 +501,9 @@ main {
     flex: 1;
     flex-direction: column;
     min-height: 0;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
     padding: 24px 28px;
 }
 
