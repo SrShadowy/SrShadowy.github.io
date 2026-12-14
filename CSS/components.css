@@ -1,0 +1,499 @@
+/* SrShadowy — componentes: luz ambiente, botões, cards */
+
+/* brilho ambiente: duas manchas derivando devagar + uma fraca seguindo o cursor */
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+.ambient-glow,
+.ambient-cursor,
+.ambient-cursor-glow {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+}
+
+.ambient-glow-one {
+    top: -170px;
+    right: -140px;
+    width: 680px;
+    height: 480px;
+    background: radial-gradient(
+        circle,
+        rgba(232, 87, 63, 0.18),
+        rgba(233, 161, 92, 0.07) 45%,
+        transparent 72%
+    );
+    animation: ambient-drift-one 72s ease-in-out infinite;
+    will-change: transform;
+}
+
+.ambient-glow-two {
+    bottom: -210px;
+    left: -170px;
+    width: 760px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(233, 161, 92, 0.08), transparent 70%);
+    animation: ambient-drift-two 96s ease-in-out infinite;
+    will-change: transform;
+}
+
+.ambient-cursor {
+    display: none;
+    top: 0;
+    left: 0;
+    width: 420px;
+    height: 420px;
+    margin: -210px 0 0 -210px;
+    opacity: 0;
+    transform: translate3d(var(--cursor-x, 70vw), var(--cursor-y, 30vh), 0);
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.6s ease;
+    will-change: transform;
+}
+
+.ambient-cursor.is-visible {
+    opacity: 1;
+}
+
+.ambient-cursor-glow {
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        rgba(232, 87, 63, 0.055),
+        rgba(232, 87, 63, 0.02) 42%,
+        transparent 70%
+    );
+    animation: ambient-breathe 5s ease-in-out infinite alternate;
+}
+
+/* ---------- botões ---------- */
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    isolation: isolate;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease,
+        transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        100deg,
+        var(--accent) 15%,
+        var(--accent-bright) 50%,
+        var(--accent) 85%
+    );
+    background-size: 200% 100%;
+    color: #170b08;
+    box-shadow: 0 10px 28px -10px rgba(232, 87, 63, 0.55);
+    animation: button-sheen 6s ease-in-out infinite;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    width: 45%;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 255, 255, 0.22),
+        transparent
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 0;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -10px rgba(232, 87, 63, 0.75);
+}
+
+.btn-primary:hover::after,
+.btn-primary:focus-visible::after {
+    animation: button-sweep 0.75s ease-out;
+}
+
+.btn-ghost {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+    transform: translateY(-2px);
+}
+
+/* ---------- projetos ---------- */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.032),
+        rgba(255, 255, 255, 0.008)
+    );
+    transition: transform 0.25s ease, border-color 0.25s ease,
+        background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 87, 63, 0.45);
+    background: var(--surface-hover);
+    box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.project-status {
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.status-dev {
+    color: var(--amber);
+    background: rgba(233, 161, 92, 0.09);
+}
+
+.status-live {
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+}
+
+.status-done {
+    color: var(--green);
+    background: rgba(111, 191, 139, 0.09);
+}
+
+.project-lang {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+}
+
+.project-card h3 {
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.project-sub {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.project-toggle {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-bright);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.project-toggle::after {
+    content: " +";
+    font-family: var(--font-mono);
+}
+
+.project-card.is-expanded .project-toggle::after {
+    content: " −";
+}
+
+.project-description {
+    display: none;
+    flex: 1;
+    color: var(--text-soft);
+    font-size: 0.96rem;
+}
+
+.project-card.is-expanded .project-description {
+    display: block;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+}
+
+.project-links a:hover {
+    color: var(--accent-bright);
+}
+
+.more-link {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.more-link a {
+    color: var(--text-soft);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+}
+
+.more-link a:hover {
+    color: var(--accent-bright);
+    text-decoration-color: currentColor;
+}
+
+/* ---------- skills ---------- */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+}
+
+.skill-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.015);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.skill-card:hover {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.skill-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.skill-card h3 {
+    margin-bottom: 4px;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.skill-card strong {
+    color: var(--text-soft);
+    font-weight: 600;
+}
+
+.skills-note {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* ---------- devlog ---------- */
+
+.devlog-list {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 0 0 28px;
+    list-style: none;
+    border-left: 1px solid var(--border);
+}
+
+.devlog-list li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 28px;
+    padding: 22px 0;
+}
+
+.devlog-list li::before {
+    content: "";
+    position: absolute;
+    top: 29px;
+    left: -33px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.devlog-list li + li {
+    border-top: 1px solid var(--border);
+}
+
+.devlog-list time {
+    padding-top: 5px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.devlog-list h3 {
+    margin-bottom: 6px;
+    font-size: 1.16rem;
+    letter-spacing: -0.01em;
+}
+
+.devlog-list p {
+    max-width: 70ch;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+/* ---------- contato ---------- */
+
+.contact-card {
+    position: relative;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 64px);
+    overflow: hidden;
+    border: 1px solid rgba(232, 87, 63, 0.28);
+    border-radius: 26px;
+    background:
+        radial-gradient(620px 320px at 16% 0%, rgba(232, 87, 63, 0.17), transparent 65%),
+        var(--surface);
+    text-align: center;
+}
+
+.contact-card h2 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.contact-card > p {
+    max-width: 56ch;
+    margin: 10px auto 0;
+    color: var(--text-soft);
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.contact-note {
+    margin-top: 20px !important;
+    color: var(--muted) !important;
+    font-size: 0.88rem;
+}
+
+.contact-note a {
+    color: var(--accent-bright);
+    font-weight: 600;
+}
+
+.contact-note a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

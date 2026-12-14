@@ -1,0 +1,90 @@
+/* SrShadowy — keyframes */
+
+@keyframes ambient-drift-one {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    20% {
+        transform: translate3d(-12vw, 8vh, 0) scale(1.04);
+    }
+    40% {
+        transform: translate3d(-26vw, 22vh, 0) scale(1.1);
+    }
+    60% {
+        transform: translate3d(-16vw, 34vh, 0) scale(1.06);
+    }
+    80% {
+        transform: translate3d(-6vw, 14vh, 0) scale(1.02);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ambient-drift-two {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    25% {
+        transform: translate3d(14vw, -12vh, 0) scale(1.06);
+    }
+    50% {
+        transform: translate3d(30vw, -26vh, 0) scale(1.12);
+    }
+    75% {
+        transform: translate3d(16vw, -8vh, 0) scale(1.04);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ambient-breathe {
+    from {
+        opacity: 0.7;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes button-sheen {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes button-sweep {
+    0% {
+        transform: translateX(-160%) skewX(-18deg);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(360%) skewX(-18deg);
+        opacity: 0;
+    }
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

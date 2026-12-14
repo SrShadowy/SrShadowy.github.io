@@ -1,0 +1,454 @@
+/* SrShadowy — estrutura: header, telas, hero, seções, footer */
+
+/* ---------- header ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(
+        to bottom,
+        rgba(12, 13, 16, 0.94),
+        rgba(12, 13, 16, 0.68)
+    );
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 14px 28px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+.brand-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+}
+
+.brand:hover span {
+    color: var(--accent-bright);
+}
+
+.brand span {
+    transition: color 0.2s ease;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tabs a {
+    position: relative;
+    display: block;
+    padding: 4px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.tabs a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+}
+
+.tabs a:hover {
+    color: var(--text);
+}
+
+.tabs a[href="#contato"] {
+    padding: 7px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text);
+}
+
+.tabs a[href="#contato"]::after {
+    display: none;
+}
+
+.tabs a[href="#contato"]:hover {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}
+
+html[data-page="inicio"] .tabs a[href="#inicio"],
+html[data-page="projetos"] .tabs a[href="#projetos"],
+html[data-page="skills"] .tabs a[href="#skills"],
+html[data-page="devlog"] .tabs a[href="#devlog"] {
+    color: var(--text);
+}
+
+html[data-page="inicio"] .tabs a[href="#inicio"]::after,
+html[data-page="projetos"] .tabs a[href="#projetos"]::after,
+html[data-page="skills"] .tabs a[href="#skills"]::after,
+html[data-page="devlog"] .tabs a[href="#devlog"]::after {
+    transform: scaleX(1);
+}
+
+html[data-page="contato"] .tabs a[href="#contato"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+.menu {
+    display: none;
+    padding: 8px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.menu:hover {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}
+
+/* ---------- páginas ---------- */
+
+main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.page-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 24px 28px;
+}
+
+/* com JS, cada seção vira uma tela; o miolo só rola se não couber */
+html[data-page] body {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+html[data-page] .site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+}
+
+html[data-page] main,
+html[data-page] .page {
+    min-height: 0;
+}
+
+html[data-page] .page {
+    display: none;
+}
+
+html[data-page="inicio"] #inicio,
+html[data-page="projetos"] #projetos,
+html[data-page="skills"] #skills,
+html[data-page="devlog"] #devlog,
+html[data-page="contato"] #contato {
+    display: flex;
+}
+
+html[data-page] .page-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: calc(var(--bar) + 12px);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
+/* centraliza o bloco quando sobra altura; se não couber, começa do topo */
+.page:not(.hero) .page-body > :first-child {
+    margin-top: auto;
+}
+
+.page:not(.hero) .page-body > :last-child {
+    margin-bottom: auto;
+}
+
+.page.is-entering {
+    animation: page-in 0.24s ease both;
+}
+
+.next {
+    flex: none;
+    width: fit-content;
+    margin: 4px auto 10px;
+    padding: 4px 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border-strong);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.next:hover {
+    color: var(--accent-bright);
+    border-color: var(--accent);
+}
+
+/* ---------- hero ---------- */
+
+.hero .page-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    align-items: center;
+    gap: 56px;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-right: 28px;
+    padding-left: 28px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.hero h1 {
+    font-size: clamp(2.7rem, 6.2vw, 4.7rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.hero h1 .accent {
+    color: var(--accent-bright);
+}
+
+.lead {
+    max-width: 58ch;
+    margin-top: 24px;
+    color: var(--text-soft);
+    font-size: 1.08rem;
+}
+
+.lead strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.now {
+    max-width: 560px;
+    margin-top: 30px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(90deg, var(--accent-soft), transparent 85%);
+}
+
+.now-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accent-bright);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.now p {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+}
+
+.now strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.hero-portrait {
+    position: relative;
+    justify-self: center;
+    width: min(320px, 72vw);
+    aspect-ratio: 1;
+}
+
+.hero-portrait::before {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 1px dashed rgba(232, 87, 63, 0.38);
+    border-radius: 50%;
+    animation: spin 48s linear infinite;
+}
+
+.hero-portrait img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 34px 90px -24px rgba(0, 0, 0, 0.95),
+        0 0 0 10px rgba(255, 255, 255, 0.02);
+}
+
+.portrait-glow {
+    position: absolute;
+    inset: -18%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 87, 63, 0.3), transparent 62%);
+    filter: blur(14px);
+}
+
+/* ---------- seções ---------- */
+
+.section-head {
+    max-width: 640px;
+    margin-bottom: 26px;
+}
+
+.section-kicker {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--accent-bright);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.section-head h2 {
+    margin-bottom: 8px;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.section-head p {
+    color: var(--muted);
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 16px 28px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.site-footer p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-footer a {
+    color: var(--text-soft);
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: var(--accent-bright);
+}
+
+.footer-sep {
+    color: var(--border-strong);
+}
