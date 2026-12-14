@@ -1,64 +1,328 @@
 <!DOCTYPE html>
-<html lang= "pt-br">
-    <head>
-        <title>Shadowy</title>
-        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-        <link rel="stylesheet" href="CSS/style.css">
-        <link rel="stylesheet" href="main.css">
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SrShadowy — Vivendo e aprendendo a codar</title>
+    <meta name="description" content="SrShadowy: programador autodidata. C++, reverse engineering e game dev. Projetos, ferramentas e um devlog do que estou aprendendo.">
+    <meta name="theme-color" content="#0c0d10">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SrShadowy — Vivendo e aprendendo a codar">
+    <meta property="og:description" content="C++, reverse engineering e game dev. Projetos, ferramentas e um devlog do que estou aprendendo.">
+    <meta property="og:image" content="https://srshadowy.github.io/img/per.gif">
+    <meta property="og:url" content="https://srshadowy.github.io/">
+    <link rel="canonical" href="https://srshadowy.github.io/">
+    <link rel="icon" href="img/per.gif">
+    <link rel="stylesheet" href="CSS/style.css">
+    <script>
+        // A página certa já nasce visível, antes do primeiro paint.
+        (() => {
+            const pages = ["inicio", "projetos", "skills", "devlog", "contato"];
+            const asked = location.hash.slice(1);
+            document.documentElement.dataset.page = pages.includes(asked) ? asked : "inicio";
+        })();
+    </script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    </head> 
-    <body>
-        <section id="Frase">
-            <h3>Vivendo e aprendendo... a codar</h3>
+    <div class="ambient" aria-hidden="true">
+        <span class="ambient-glow ambient-glow-one"></span>
+        <span class="ambient-glow ambient-glow-two"></span>
+        <span class="ambient-cursor"><span class="ambient-cursor-glow"></span></span>
+    </div>
 
-        </section>
-        <section id = "corpo">
-            <div id = "profile">
-                <img src="img/per.gif" >
-            </div>
-            <div id = "skill">
-                <h2>SKILLS</h2>
-                <img src="img/cpp.png" alt="C++ geral">
-                <img src="img/csharp.png" alt=" C# .net " >
-                <img src="img/lazarus.png" alt="Lazaros Pascal">
-                <img src="img/js.png" alt="JS">
-            </div>
-        </section>
-        <section id= "Projetos">
-            <div class="square">
-                <a class="block"  target="_blank" href="https://github.com/SrShadowy/MemoryScanner">
-                    <div class="centered">
-                        <h1>Memory Scanner C++</h1>
-                        <p>Software capaz de scanear a memoria runtime escrever & ler com diferentes cores para endereços staticos e dinamicos
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <div class="square">
-                <a class="block"  target="_blank" href="https://github.com/SrShadowy/AppLauncher">
-                    <div class="centered">
-                        <h1>Applauncher C#</h1>
-                        <p>Capaz de armazena seus atalhos de softwares e outras coisas com icones e recheiados de funções que vão
-                            maximizar o seu tempo de execução
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <div class="square">
-                <a class="block"  target="_blank" href="https://github.com/SrShadowy/Teclado_Sonoro">
-                    <div class="centered">
-                        <h1>Teclado sonoro JS + HTML + CSS </h1>
-                        <p>Um teclado divertido com som, para se divertir, lindo e colorido.
-                        </p>
-                    </div>
-                </a>
-            </div>
-        </section>
-    </body>
-    <footer>
-        <div id="footer-icons">
-            <img src="img/discord.png" alt="Sr.Shadowy.cb#0339"  tag="Sr.Shadowy.cb#0339" title="Sr.Shadowy.cb#0339">
-            <img src="img/Git.svg" href="https://github.com/SrShadowy" title="SrShadowy">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#inicio" aria-label="SrShadowy, voltar ao início">
+                <img class="brand-avatar" src="img/per.gif" alt="" width="30" height="30">
+                <span>SrShadowy</span>
+            </a>
+            <button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="tabs">
+                <span aria-hidden="true">☰</span> <span id="menu-label">Início</span>
+            </button>
+            <nav class="nav" aria-label="Seções do site">
+                <ul id="tabs" class="tabs">
+                    <li><a href="#inicio" aria-current="page">Início</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#devlog">Devlog</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <section id="inicio" class="page hero" aria-labelledby="inicio-titulo">
+            <div class="page-body hero-body">
+                <div class="hero-copy">
+                    <p class="eyebrow">Programador autodidata</p>
+                    <h1 id="inicio-titulo" tabindex="-1">
+                        Vivendo e aprendendo<br>
+                        <span class="accent">a codar.</span>
+                    </h1>
+                    <p class="lead">
+                        Sou o <strong>SrShadowy</strong>. Passo boa parte do tempo entre C++, reverse
+                        engineering e game dev — desmontando coisas para entender como funcionam e
+                        construindo ferramentas que resolvem problemas de verdade.
+                    </p>
+                    <div class="now">
+                        <span class="now-label">Estudando agora</span>
+                        <p>
+                            C++20 e Qt 6 no <a href="https://srshadowy.github.io/DRAW/"><strong>DRAW</strong></a>, meu editor de pintura digital —
+                            motor de pincéis, estabilizador de traço e pintura colaborativa em rede local.
+                        </p>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+                        <a class="btn btn-ghost" href="#contato">Falar comigo</a>
+                    </div>
+                </div>
+
+                <div class="hero-portrait">
+                    <div class="portrait-glow" aria-hidden="true"></div>
+                    <img src="img/per.gif" alt="Avatar do SrShadowy: personagem de chapéu vermelho" width="320" height="320">
+                </div>
+            </div>
+            <a class="next" href="#projetos">Próximo: projetos <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section id="projetos" class="page" aria-labelledby="projetos-titulo">
+            <div class="page-body">
+                <header class="section-head">
+                    <span class="section-kicker">01 — Projetos</span>
+                    <h2 id="projetos-titulo" tabindex="-1">Coisas que eu construí</h2>
+                    <p>Projetos em destaque, com o que fazem por dentro — não só um link.</p>
+                </header>
+
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-top">
+                            <span class="project-status status-dev">Em desenvolvimento</span>
+                            <span class="project-lang">C++20 · Qt 6</span>
+                        </div>
+                        <h3>
+                            DRAW
+                            <span class="project-sub">Digital Raster Art Workspace</span>
+                        </h3>
+                        <button class="project-toggle" type="button" aria-expanded="false" aria-controls="draw-description">
+                            Detalhes
+                        </button>
+                        <p id="draw-description" class="project-description">
+                            Editor de pintura digital com pincéis, camadas e colaboração em rede local.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://github.com/SrShadowy/DRAW" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">→</span></a>
+                            <a href="https://srshadowy.github.io/DRAW/" target="_blank" rel="noopener noreferrer">Site do projeto <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <span class="project-status status-live">Funcional</span>
+                            <span class="project-lang">C++ · Windows API</span>
+                        </div>
+                        <h3>
+                            Memory Scanner
+                            <span class="project-sub">Scan like a Cheat Engine</span>
+                        </h3>
+                        <button class="project-toggle" type="button" aria-expanded="false" aria-controls="memory-scanner-description">
+                            Detalhes
+                        </button>
+                        <p id="memory-scanner-description" class="project-description">
+                            Encontra endereços de memória estáticos e dinâmicos para leitura e escrita.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://github.com/SrShadowy/MemoryScanner" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <span class="project-status status-live">Funcional</span>
+                            <span class="project-lang">C# · .NET</span>
+                        </div>
+                        <h3>
+                            AppLauncher
+                            <span class="project-sub">Atalhos sem cliques extras</span>
+                        </h3>
+                        <button class="project-toggle" type="button" aria-expanded="false" aria-controls="applauncher-description">
+                            Detalhes
+                        </button>
+                        <p id="applauncher-description" class="project-description">
+                            Organiza atalhos de programas para abrir tudo com menos cliques.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://github.com/SrShadowy/AppLauncher" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <span class="project-status status-done">Concluído</span>
+                            <span class="project-lang">HTML · CSS · JS</span>
+                        </div>
+                        <h3>
+                            Teclado Sonoro
+                            <span class="project-sub">Um experimento que faz barulho</span>
+                        </h3>
+                        <button class="project-toggle" type="button" aria-expanded="false" aria-controls="teclado-sonoro-description">
+                            Detalhes
+                        </button>
+                        <p id="teclado-sonoro-description" class="project-description">
+                            Teclado interativo que toca sons ao pressionar as teclas.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://github.com/SrShadowy/Teclado_Sonoro" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="more-link">
+                    Tem muito mais no <a href="https://github.com/SrShadowy?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    — mods, ferramentas de reverse engineering, portes e experimentos.
+                </p>
+            </div>
+            <a class="next" href="#skills">Próximo: skills <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section id="skills" class="page" aria-labelledby="skills-titulo">
+            <div class="page-body">
+                <header class="section-head">
+                    <span class="section-kicker">02 — Skills</span>
+                    <h2 id="skills-titulo" tabindex="-1">Ferramentas com histórico</h2>
+                    <p>Cada linguagem aqui tem um projeto por trás.</p>
+                </header>
+
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <img class="skill-icon" src="img/icons/cplusplus.svg" alt="" width="44" height="44">
+                        <div>
+                            <h3>C++</h3>
+                            <p>
+                                <strong>Memory Scanner:</strong> memória em runtime.
+                                <strong>DRAW:</strong> motor de pincéis e camadas com Qt 6.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <img class="skill-icon" src="img/icons/csharp.svg" alt="" width="44" height="44">
+                        <div>
+                            <h3>C# / .NET</h3>
+                            <p>
+                                <strong>AppLauncher</strong> e overlays como o
+                                <strong>Rise Overlay</strong> e o contador de mortes de DS II.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <img class="skill-icon" src="img/icons/lazarus.svg" alt="" width="44" height="44">
+                        <div>
+                            <h3>Lazarus / Pascal</h3>
+                            <p>
+                                <strong>Simple Scanner:</strong> a ideia do Memory Scanner,
+                                só que com interface gráfica em Pascal.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <img class="skill-icon" src="img/icons/javascript.svg" alt="" width="44" height="44">
+                        <div>
+                            <h3>JavaScript</h3>
+                            <p>
+                                <strong>Teclado Sonoro</strong>, a <strong>Pokédex</strong> e o
+                                <strong>JSFILE</strong>, minha engine/demo no navegador.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="skills-note">
+                    Também aparecem por aqui: Python, C, PHP e TypeScript quando o projeto pede.
+                </p>
+            </div>
+            <a class="next" href="#devlog">Próximo: devlog <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section id="devlog" class="page" aria-labelledby="devlog-titulo">
+            <div class="page-body">
+                <header class="section-head">
+                    <span class="section-kicker">03 — Devlog</span>
+                    <h2 id="devlog-titulo" tabindex="-1">O que estou aprendendo</h2>
+                    <p>Notas curtas do que ocupou minha cabeça nas últimas semanas.</p>
+                </header>
+
+                <ol class="devlog-list">
+                    <li>
+                        <time datetime="2026-12-14">14 dez 2026</time>
+                        <div>
+                            <h3>Um traço que parece tinta</h3>
+                            <p>
+                                Refinando o estabilizador e o motor de pincéis do DRAW para o traço
+                                responder como tinta, inclusive quando a tela é compartilhada em rede local.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <time datetime="2026-11-29">29 nov 2026</time>
+                        <div>
+                            <h3>Recompilação estática, por baixo do capô</h3>
+                            <p>
+                                Mexendo em portes como Astral Chain e Witch-Time: entender as decisões
+                                do compilador original, não só fazer o jogo abrir.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <time datetime="2026-11-02">02 nov 2026</time>
+                        <div>
+                            <h3>Voltando ao básico da memória</h3>
+                            <p>
+                                ABI, calling conventions e layout de memória no Windows.
+                                Quanto mais ferramentas de reverse engineering, mais o fundamento vale.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            <a class="next" href="#contato">Próximo: contato <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section id="contato" class="page" aria-labelledby="contato-titulo">
+            <div class="page-body">
+                <div class="contact-card">
+                    <span class="section-kicker">04 — Contato</span>
+                    <h2 id="contato-titulo" tabindex="-1">Vamos trocar ideia?</h2>
+                    <p>
+                        Estou sempre aberto a conversar sobre C++, reverse engineering, game dev
+                        ou aquele projeto estranho que ainda não saiu do papel. O caminho mais
+                        rápido é o Discord.
+                    </p>
+                    <div class="contact-actions">
+                        <a class="btn btn-primary" href="http://codebuilding.org/" target="_blank" rel="noopener noreferrer">Entrar no Discord</a>
+                        <a class="btn btn-ghost" href="https://github.com/SrShadowy" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+                    </div>
+                    <p class="contact-note">
+                        Também estou no X como <a href="https://x.com/DevSrShadowy" target="_blank" rel="noopener noreferrer">@SrShadowy</a>.
+                    </p>
+                </div>
+            </div>
+            <a class="next" href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 SrShadowy · feito à mão em HTML e CSS.</p>
+        <p>
+            <a href="https://srshadowy.github.io/hyperlink/" target="_blank" rel="noopener noreferrer">Links rápidos ↗</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/SrShadowy/SrShadowy.github.io" target="_blank" rel="noopener noreferrer">Código deste site ↗</a>
+        </p>
     </footer>
+</body>
 </html>
